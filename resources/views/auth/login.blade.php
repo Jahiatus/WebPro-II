@@ -11,7 +11,7 @@
     <div class="w-full max-w-md bg-white rounded-xl shadow-md p-8">
         <div class="text-center mb-6">
             <h1 class="text-2xl font-bold text-slate-800">Klinik Sehat Bersama</h1>
-            <p class="text-sm text-slate-500 mt-1">Silakan masuk dengan akun petugas Anda</p>
+            <p class="text-sm text-slate-500 mt-1">Silakan masuk dengan akun Anda</p>
         </div>
 
         @if ($errors->any())

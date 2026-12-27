@@ -1,45 +1,27 @@
 <?php
-
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    protected $table = 'users';
+    protected $primaryKey = 'id_user';
+    public $timestamps = false;
+    protected $fillable = ['username', 'password', 'role', 'status'];
+    protected $hidden = ['password', 'remember_token'];
+    protected $casts = ['password' => 'hashed'];
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    public function admin() { return $this->hasOne(Admin::class, 'id_user', 'id_user'); }
+    public function dokter() { return $this->hasOne(Dokter::class, 'id_user', 'id_user'); }
+    public function resepsionis() { return $this->hasOne(Resepsionis::class, 'id_user', 'id_user'); }
+    public function apoteker() { return $this->hasOne(Apoteker::class, 'id_user', 'id_user'); }
+    public function pasien() { return $this->hasOne(Pasien::class, 'id_user', 'id_user'); }
+    public function auditLogs() { return $this->hasMany(AuditLog::class, 'id_user', 'id_user'); }
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-    ];
+    /** Profil sesuai role; 403 bila akun belum punya profil. */
+    public function profil()
+    {
+        return $this->{$this->role} ?? abort(403, 'Profil akun belum dibuat.');
+    }
 }
